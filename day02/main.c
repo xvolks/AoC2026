@@ -10,5 +10,6 @@ int main(int argc, char** argv) {
     exit(1);
   }
   // printf("Hello, World!\n");
-  return part1(argv[1]);
+  if (part1(argv[1])) return 1;
+  return part2(argv[1]);
 }

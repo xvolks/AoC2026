@@ -24,3 +24,8 @@ debug: part1.c part2.c common.c main.c
 
 run: all
 	./day02 puzzle.txt
+test: all
+	@[[ $$(./day02 ./part2-test1.txt|tail -n 1) == "Distance: 32" ]] || echo "Error computing ./part2-test1.txt: $$(./day02 ./part2-test1.txt) expecting 32"
+	@[[ $$(./day02 ./part2-test2.txt|tail -n 1) == "Distance: 33" ]] || echo "Error computing ./part2-test2.txt: $$(./day02 ./part2-test2.txt) expecting 33"
+	@[[ $$(./day02 ./part2-test3.txt|tail -n 1) == "Distance: 55" ]] || echo "Error computing ./part2-test3.txt: $$(./day02 ./part2-test3.txt) expecting 55"
+	@[[ $$(./day02 ./part2-test4.txt|tail -n 1) == "Distance: 103" ]] || echo "Error computing ./part2-test4.txt: $$(./day02 ./part2-test4.txt) expecting 103"
