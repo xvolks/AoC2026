@@ -1,32 +1,6 @@
 #include "common.h"
-#include <string.h>
 #include <errno.h>
 
-#define STEP() do { distance++; p_start++; } while (0)
-
-// To calculate the distance, this is some kind of forward ring
-// so we can construct a function that takes a start and end, and returns the distance
-unsigned int distance(char start, char end) {
-  // The robot waypoints are in this order
-  // (2 loops to simulate the ring):
-  static const char waypoints[] = "roygbvroygbv";
-  char* p_start = strchr(waypoints, start);
-  if (! p_start) {
-    // Encounter an illegal character like space or new line
-    return 0;
-  }
-
-  // Ensure end is valid char
-  if (! strchr(waypoints, end)) return 0;
-
-  unsigned int distance = 0;
-  STEP();
-  while (*p_start != end) {
-    STEP();
-  }
-  return distance;
-
-}
 
 int part1(const char* input_filename) {
   size_t len = 0;
