@@ -15,3 +15,31 @@ The differences between part #1 and #2 are :
 - Even if the journey begins at a `red` waypoint, we do not have to add a `red` waypoint as first step, since the sorting always begin by `red`
  - Caution: can a full puzzle input have no `red` in its waypoints, in this case it might need a that initial step (not implemented here).
 - The possible waypoints must be iterated in reverse order in part2 (see: part2.c:7 waypoints_r[] declaration)
+
+
+## Day 03 - Swift
+The problems were solved in Swift.
+The build/run is done via `build_and_run.sh`, tested on macOS 27.2.1.
+I used release build, else the part2 is a bit slow. There is lot of room for improvement.
+
+Release solving time is 2.3 sec.
+```
+Running .build/out/Products/Release/day03
+Part 1: 349
+Part 2: 1862
+
+real    0m2.397s
+user    0m2.383s
+sys     0m0.012s
+```
+
+Debug solving time is 34.2 sec 🤯
+```
+Running .build/out/Products/Debug/day03
+Part 1: 349
+Part 2: 1862
+
+real    0m34.321s
+user    0m34.233s
+sys     0m0.078s
+```
