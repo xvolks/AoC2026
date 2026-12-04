@@ -43,3 +43,10 @@ real    0m34.321s
 user    0m34.233s
 sys     0m0.078s
 ```
+
+## Day 04 - Goose
+The problems were solved in [Goose](https://github.com/aardappel/goose). This language is recent and very promising.
+
+The part1 was a pain in the arse to master, since my first idea was nearly correct but too complicated and messy to write.
+
+The part2 was very easy, just removing the newlines as stated in the orginal text. I guess that if I were able to make my first idea work it would have been horrible to do.
