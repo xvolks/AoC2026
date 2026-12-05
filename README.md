@@ -3,6 +3,8 @@ Advent Of Code 2026
 
 An attempt to solve this year AoC in a different language everyday.
 
+For the most part of the days I used emacs 31.1 with my [configurartion](https://github.com/xvolks/emacs-from-scratch).
+
 ## Day 01 - bash
 The problems were solved in shell then bash.
 The difference between part #1 and #2 is minimal.
@@ -50,3 +52,13 @@ The problems were solved in [Goose](https://github.com/aardappel/goose). This la
 The part1 was a pain in the arse to master, since my first idea was nearly correct but too complicated and messy to write.
 
 The part2 was very easy, just removing the newlines as stated in the orginal text. I guess that if I were able to make my first idea work it would have been horrible to do.
+
+
+## Day 05 - Java
+The problem were solved in Java. I was using Java21 at the time of writting.
+
+The part1 was pretty obvious and was cooked in few minutes.
+I tried to use part1 DFS algoritm for part2, it was just not possible.
+I tried after a maxLen of 12 (or 13?), with more than an hour of execution for a wrong answer (~500000 in the sum).
+
+So I switched to BFS algorithm and had the result in 29 ms on my M1 macbook.
