@@ -1,4 +1,5 @@
 use std::collections::HashMap;
+use std::collections::HashSet;
 use std::fs;
 use std::process::exit;
 
@@ -6,14 +7,14 @@ fn read_file(filename: &str) -> String {
     String::from_utf8(fs::read(filename).expect("Cannot read file")).expect("UTF8?")
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 enum Position {
     Absolute { x: i64, y: i64 },
     Relative { from: String, dx: i64, dy: i64 },
     Between { from: String, and: String },
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 struct Point {
     name: String,
     position: Position,
@@ -113,7 +114,7 @@ impl Puzzle {
             let mut solved = 0;
             for point in self.points.iter_mut() {
                 match &point.position {
-                    Position::Absolute { x, y } => {}
+                    Position::Absolute { x: _, y: _ } => {}
                     Position::Relative { from, dx, dy } => {
                         if abs_pts.contains_key(from) {
                             // Found a solvable point
@@ -124,6 +125,15 @@ impl Puzzle {
                                 _ => unreachable!(),
                             }
                             solved += 1;
+                            // } else if abs_pts.contains_key(&point.name) {
+                            //     // Look the other way around.
+                            //     match abs_pts[&point.name].position {
+                            //         Position::Absolute { x, y } => {
+                            //             point.mutate_to_abs(x - dx, y - dy);
+                            //         }
+                            //         _ => unreachable!(),
+                            //     }
+                            //     solved += 1;
                         }
                     }
                     Position::Between { from, and } => {
@@ -149,27 +159,77 @@ impl Puzzle {
         }
     }
 
+    fn solve_same_points(&self) -> Vec<(String, String)> {
+        let mut multiples = vec![];
+        // loop {
+        let mut solved = 0;
+        for p0 in self.points.iter() {
+            if p0.name == "JRDBGJ" {
+                println!("Consider {}: {:?}", multiples.len(), p0);
+            }
+            for p1 in self.points.iter() {
+                if p0 == p1 {
+                    continue;
+                }
+
+                match &p0.position {
+                    Position::Absolute { x: x0, y: y0 } => match &p1.position {
+                        Position::Absolute { x: x1, y: y1 } => {
+                            if x0 == x1 && y0 == y1 {
+                                multiples.push((p0.name.clone(), p1.name.clone()));
+                                solved += 1;
+                            }
+                        }
+                        _ => {}
+                    },
+                    Position::Relative { from, dx, dy } => match &p1.position {
+                        Position::Relative {
+                            from: f1,
+                            dx: dx1,
+                            dy: dy1,
+                        } => {
+                            if from != f1 {
+                                if dx == dx1 && dy == dy1 {
+                                    multiples.push((from.to_string(), f1.to_string()));
+                                    solved += 1;
+                                }
+                            } else if p0.name != p1.name {
+                                if *dx == -dx1 && *dy == -dy1 {
+                                    multiples.push((p0.name.clone(), p1.name.clone()));
+                                    solved += 1;
+                                }
+                            }
+                        }
+                        _ => {}
+                    },
+                    Position::Between { from, and } => match &p1.position {
+                        Position::Between { from: f1, and: a1 } => {
+                            if from == f1 && and == a1 {
+                                multiples.push((p0.name.clone(), p1.name.clone()));
+                                solved += 1;
+                            } else if from == a1 && and == f1 {
+                                multiples.push((p0.name.clone(), p1.name.clone()));
+                                solved += 1;
+                            }
+                        }
+                        _ => {}
+                    },
+                }
+            }
+        }
+        //     if solved == 0 {
+        //         println!("Solved: {solved}");
+        //         break;
+        //     }
+        // }
+        multiples
+    }
+
     fn get_absolute_points(&self) -> HashMap<String, Point> {
         self.points
             .iter()
             .filter(|p| match p.position {
                 Position::Absolute { x: _, y: _ } => true,
-                _ => false,
-            })
-            .map(|p| (p.name.clone(), p.clone()))
-            .collect::<HashMap<String, Point>>()
-    }
-
-    #[allow(dead_code)]
-    fn get_relative_points(&self) -> HashMap<String, Point> {
-        self.points
-            .iter()
-            .filter(|p| match p.position {
-                Position::Relative {
-                    from: _,
-                    dx: _,
-                    dy: _,
-                } => true,
                 _ => false,
             })
             .map(|p| (p.name.clone(), p.clone()))
@@ -204,6 +264,97 @@ fn main() {
                     println!("Result: {x},{y}");
                 }
                 _ => panic!("SHOVEL is not absolute!"),
+            }
+        }
+    }
+
+    let doubles = puzzle.solve_same_points();
+    for double in doubles {
+        println!("{} - {}", double.0, double.1);
+    }
+
+    let absolute = puzzle.get_absolute_points();
+    // After part1, this shows:
+    // Absolute: 223 / 784 nodes
+    println!(
+        "Absolute: {} / {} nodes",
+        absolute.len(),
+        puzzle.points.len()
+    );
+
+    // test_unsolved_nodes(puzzle.clone());
+}
+
+fn test_unsolved_nodes(puzzle: Puzzle) {
+    // Part2
+    // I've manually (grep) went from X to HNMW -> CTBGHR, FR
+    // Can I go back to a solved node?
+    let mut names = vec!["KMSR".to_string()];
+    let mut used: HashSet<String> = HashSet::new();
+    while names.len() > 0 {
+        let name = names.remove(0);
+        if used.contains(&name) {
+            continue;
+        }
+        used.insert(name.clone());
+        println!("Searching point: {name}");
+
+        for pt in puzzle.points.iter() {
+            match &pt.position {
+                Position::Absolute { x, y } => {
+                    if name == pt.name {
+                        println!("Result: {name} -> {x},{y}");
+                    }
+                }
+                Position::Relative { from, dx: _, dy: _ } => {
+                    if name == pt.name {
+                        if !used.contains(from) {
+                            names.push(from.clone());
+                        }
+                    } else if *from == name {
+                        if !used.contains(&pt.name) {
+                            names.push(pt.name.clone());
+                        }
+                    }
+                }
+                Position::Between { from, and } => {
+                    let f = from.clone();
+                    let a = from.clone();
+                    if name == pt.name {
+                        if !used.contains(from) {
+                            names.push(f);
+                        }
+                        if !used.contains(and) {
+                            names.push(a);
+                        }
+                    } else if *from == name {
+                        if !used.contains(&pt.name) {
+                            names.push(pt.name.clone());
+                        }
+                        if !used.contains(and) {
+                            names.push(a);
+                        }
+                    } else if *and == name {
+                        if !used.contains(from) {
+                            names.push(f);
+                        }
+                        if !used.contains(&pt.name) {
+                            names.push(pt.name.clone());
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for point in puzzle.points.iter() {
+        if point.name == "HNMW" {
+            match point.position {
+                Position::Absolute { x, y } => {
+                    println!("Result: {x},{y}");
+                }
+                _ => {
+                    println!("Point: {point:?}");
+                }
             }
         }
     }
