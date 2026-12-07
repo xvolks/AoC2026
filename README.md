@@ -55,10 +55,20 @@ The part2 was very easy, just removing the newlines as stated in the orginal tex
 
 
 ## Day 05 - Java
-The problem were solved in Java. I was using Java21 at the time of writting.
+The problems were solved in Java. I was using Java21 at the time of writting.
 
 The part1 was pretty obvious and was cooked in few minutes.
 I tried to use part1 DFS algoritm for part2, it was just not possible.
 I tried after a maxLen of 12 (or 13?), with more than an hour of execution for a wrong answer (~500000 in the sum).
 
 So I switched to BFS algorithm and had the result in 29 ms on my M1 macbook.
+
+
+## Day 06 - C++
+The problems were solved in C++, part2 is still pending until after the 12th.
+The issue is to solve the rotation + translation matrix.
+Done by hand, but need to write an algorithm in C++ to do it.
+
+## Day 07 - Rust
+The problems were solved in C++, part2 is still pending until after the 12th.
+There are many overlapping points that are not solved by the naive approach.
