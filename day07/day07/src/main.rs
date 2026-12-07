@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 use std::collections::HashSet;
+use std::fmt::Display;
 use std::fs;
 use std::process::exit;
 
@@ -36,6 +37,29 @@ impl Point {
 #[derive(Clone, Debug)]
 struct Puzzle {
     points: Vec<Point>,
+}
+
+impl Display for Puzzle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        for point in self.points.iter() {
+            let name = &point.name;
+            match &point.position {
+                Position::Absolute { x, y } => writeln!(f, "{name} is at {x},{y}")?,
+                Position::Relative { from, dx, dy } => {
+                    let sdx = if *dx >= 0 { "+" } else { "" };
+                    let mut sdy = if *dy >= 0 { "+" } else { "" };
+                    if name == "SHOVEL" && *dy == 0 {
+                        sdy = "-";
+                    }
+                    writeln!(f, "{name} is {sdx}{dx},{sdy}{dy} from {from}")?
+                }
+                Position::Between { from, and } => {
+                    writeln!(f, "{name} is between {from} and {and}")?
+                }
+            }
+        }
+        write!(f, "")
+    }
 }
 
 impl Puzzle {
@@ -125,15 +149,15 @@ impl Puzzle {
                                 _ => unreachable!(),
                             }
                             solved += 1;
-                            // } else if abs_pts.contains_key(&point.name) {
-                            //     // Look the other way around.
-                            //     match abs_pts[&point.name].position {
-                            //         Position::Absolute { x, y } => {
-                            //             point.mutate_to_abs(x - dx, y - dy);
-                            //         }
-                            //         _ => unreachable!(),
-                            //     }
-                            //     solved += 1;
+                        } else if abs_pts.contains_key(&point.name) {
+                            // Look the other way around.
+                            match abs_pts[&point.name].position {
+                                Position::Absolute { x, y } => {
+                                    point.mutate_to_abs(x - dx, y - dy);
+                                }
+                                _ => unreachable!(),
+                            }
+                            solved += 1;
                         }
                     }
                     Position::Between { from, and } => {
@@ -159,14 +183,17 @@ impl Puzzle {
         }
     }
 
-    fn solve_same_points(&self) -> Vec<(String, String)> {
-        let mut multiples = vec![];
-        // loop {
-        let mut solved = 0;
+    fn detect_same_points(&self) -> Vec<(String, String)> {
+        let mut multiples: Vec<(String, String)> = vec![];
+
+        fn add(multiples: &mut Vec<(String, String)>, s1: String, s2: String) {
+            // if s1.as_str() == "DCD" || s2.as_str() == "DCD" {
+            //     println!("Pushing {s1} {s2}")
+            // }
+            multiples.push((s1, s2));
+        }
+
         for p0 in self.points.iter() {
-            if p0.name == "JRDBGJ" {
-                println!("Consider {}: {:?}", multiples.len(), p0);
-            }
             for p1 in self.points.iter() {
                 if p0 == p1 {
                     continue;
@@ -176,8 +203,7 @@ impl Puzzle {
                     Position::Absolute { x: x0, y: y0 } => match &p1.position {
                         Position::Absolute { x: x1, y: y1 } => {
                             if x0 == x1 && y0 == y1 {
-                                multiples.push((p0.name.clone(), p1.name.clone()));
-                                solved += 1;
+                                add(&mut multiples, p0.name.clone(), p1.name.clone());
                             }
                         }
                         _ => {}
@@ -190,13 +216,15 @@ impl Puzzle {
                         } => {
                             if from != f1 {
                                 if dx == dx1 && dy == dy1 {
-                                    multiples.push((from.to_string(), f1.to_string()));
-                                    solved += 1;
+                                    // println!("R1:{p0:?}");
+                                    // println!("R1:{p1:?}");
+                                    add(&mut multiples, from.to_string(), f1.to_string());
                                 }
                             } else if p0.name != p1.name {
                                 if *dx == -dx1 && *dy == -dy1 {
-                                    multiples.push((p0.name.clone(), p1.name.clone()));
-                                    solved += 1;
+                                    // println!("R2:{p0:?}");
+                                    // println!("R2:{p1:?}");
+                                    add(&mut multiples, p0.name.clone(), p1.name.clone());
                                 }
                             }
                         }
@@ -205,11 +233,13 @@ impl Puzzle {
                     Position::Between { from, and } => match &p1.position {
                         Position::Between { from: f1, and: a1 } => {
                             if from == f1 && and == a1 {
-                                multiples.push((p0.name.clone(), p1.name.clone()));
-                                solved += 1;
+                                // println!("B1:{p0:?}");
+                                // println!("B1:{p1:?}");
+                                add(&mut multiples, p0.name.clone(), p1.name.clone());
                             } else if from == a1 && and == f1 {
-                                multiples.push((p0.name.clone(), p1.name.clone()));
-                                solved += 1;
+                                // println!("B2:{p0:?}");
+                                // println!("B2:{p1:?}");
+                                add(&mut multiples, p0.name.clone(), p1.name.clone());
                             }
                         }
                         _ => {}
@@ -217,11 +247,6 @@ impl Puzzle {
                 }
             }
         }
-        //     if solved == 0 {
-        //         println!("Solved: {solved}");
-        //         break;
-        //     }
-        // }
         multiples
     }
 
@@ -234,6 +259,48 @@ impl Puzzle {
             })
             .map(|p| (p.name.clone(), p.clone()))
             .collect::<HashMap<String, Point>>()
+    }
+
+    fn replace_names(&mut self, to_keep: String, to_replace: String) -> usize {
+        if to_keep == to_replace {
+            return 0;
+        }
+        let mut occ = 0;
+        for point in self.points.iter_mut() {
+            if point.name == to_replace {
+                occ += 1;
+                point.name = to_keep.clone();
+            }
+            match &point.position {
+                Position::Relative { from, dx, dy } => {
+                    if *from == to_replace {
+                        occ += 1;
+                        point.position = Position::Relative {
+                            from: to_keep.clone(),
+                            dx: *dx,
+                            dy: *dy,
+                        }
+                    }
+                }
+                Position::Between { from, and } => {
+                    if *from == to_replace {
+                        occ += 1;
+                        point.position = Position::Between {
+                            from: to_keep.clone(),
+                            and: and.to_string(),
+                        }
+                    } else if *and == to_replace {
+                        occ += 1;
+                        point.position = Position::Between {
+                            from: from.to_string(),
+                            and: to_keep.clone(),
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        occ
     }
 }
 
@@ -256,7 +323,69 @@ fn main() {
     }
 
     let mut puzzle = Puzzle::parse_input(filename.as_str());
+    fs::write("../../puzzle_rebuild.txt", format!("{puzzle}"))
+        .expect("Failed to save puzzle_rebuild.txt");
+
+    let doubles = puzzle.detect_same_points();
+    let mut new_doubles_keys: HashMap<String, usize> = HashMap::new();
+    let mut new_doubles_data: Vec<Vec<String>> = vec![];
+    for double in doubles {
+        // For the first pass
+        // Rule 1: keep shortest name
+        // Rule 2: keep 1st one
+        let (to_keep, to_replace) = if double.0.len() > double.1.len() {
+            (double.1, double.0)
+        } else {
+            (double.0, double.1)
+        };
+        if new_doubles_keys.contains_key(&to_replace) {
+            let pos_in_data = *new_doubles_keys.get(&to_replace).unwrap();
+            new_doubles_keys
+                .entry(to_keep.clone())
+                .or_insert(pos_in_data);
+            new_doubles_data[pos_in_data].push(to_keep.clone());
+        } else if new_doubles_keys.contains_key(&to_keep) {
+            let pos_in_data = *new_doubles_keys.get(&to_keep).unwrap();
+            new_doubles_keys
+                .entry(to_replace.clone())
+                .or_insert(pos_in_data);
+            new_doubles_data[pos_in_data].push(to_replace.clone());
+        } else {
+            // new_double does not have either
+            let len = new_doubles_data.len();
+            new_doubles_keys.entry(to_keep.clone()).or_insert(len);
+            new_doubles_keys.entry(to_replace.clone()).or_insert(len);
+            new_doubles_data.push(vec![to_keep, to_replace]);
+        }
+        // new_doubles_keys.entry(to_keep).or_insert(new_doubles_data.len());
+        // if let Some(vec) = new_doubles.get(to_keep) {
+        //     vec.push(to_replace);
+        // } else {
+        //     for
+        // }
+        //     .or_insert(vec![])
+    }
+    // println!("Keep: {} - Replace: {}", to_keep, to_replace);
+    // puzzle.replace_names(to_keep, to_replace);
+    loop {
+        let mut acc = 0;
+        for data in new_doubles_data.iter() {
+            for i in 1..data.len() {
+                let n = puzzle.replace_names(data[0].clone(), data[i].clone());
+                acc += n;
+                // println!("Replace {} by {} -> {n}", data[i], data[0]);
+            }
+        }
+        println!("------- Did {acc} replacements -----------");
+        if acc == 0 {
+            break;
+        }
+    }
+
     puzzle.solve();
+    fs::write("../../puzzle_semi.txt", format!("{puzzle}"))
+        .expect("Failed to save puzzle_semi.txt");
+
     for point in puzzle.points.iter() {
         if point.name == "SHOVEL" {
             match point.position {
@@ -268,10 +397,10 @@ fn main() {
         }
     }
 
-    let doubles = puzzle.solve_same_points();
-    for double in doubles {
-        println!("{} - {}", double.0, double.1);
-    }
+    // let doubles = puzzle.detect_same_points();
+    // for double in doubles {
+    //     println!("{} - {}", double.0, double.1);
+    // }
 
     let absolute = puzzle.get_absolute_points();
     // After part1, this shows:
