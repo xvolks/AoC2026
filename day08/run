@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+JAR="$(./package | grep -E 'day08.*jar-with-dependencies.jar' )"
+echo "JAR1: $JAR"
+JAR=$(echo "$JAR" | awk '{print $4}')
+echo "JAR2: $JAR"
+java -jar $JAR $@
