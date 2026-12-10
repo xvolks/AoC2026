@@ -16,6 +16,8 @@ typedef NS_ENUM(char, TerrainType) {
 - (BOOL)       parseLine: (NSString*) line;
 - (instancetype)    init;
 - (unichar)     valueAtx: (int) x y: (int) y;
+- (NSUInteger)     solve;
+- (NSUInteger)solvePart2;
 @end
 
 @interface RobotPathFinder : NSObject <HSAIPathFindingDelegate>
@@ -53,8 +55,16 @@ typedef NS_ENUM(char, TerrainType) {
   [line getCharacters:buffer range:NSMakeRange(0, len)];
 
   // NSLog(@"getCharacters:range: with unichar buffer");
+  unichar j = 'A';
+  unichar k = 'a';
   for(int i = 0; i < len; i++) {
-    [self.tiles addObject: [NSNumber numberWithShort:buffer[i]]];
+    unichar c = buffer[i];
+    if (c == robot) {
+      c = j++;
+    } else if (c == shelter) {
+      c = k++;
+    }
+    [self.tiles addObject: [NSNumber numberWithShort:c]];
   }
   return true;
 }
@@ -79,8 +89,14 @@ typedef NS_ENUM(char, TerrainType) {
   NSMutableArray<NSValue* >* elements = [NSMutableArray new];
   int i= 0;
   int w = self.size.width;
+  char start = 'A';
+  char end   = 'Z';
+  if (elementType == 'S') {
+    start = 'a';
+    end   = 'z';
+  }
   for (NSNumber* tt in self.tiles) {
-    if ([tt shortValue] == elementType) {
+    if (start <= [tt shortValue] && [tt shortValue] <= end) {
       int x = i % w;
       int y = i / w;
       [elements addObject:
@@ -112,6 +128,8 @@ typedef NS_ENUM(char, TerrainType) {
   NSMutableArray<NSValue* >* shelters = [self getShelters];
   RobotPathFinder* finder = [RobotPathFinder new];
   finder.region = self;
+  // A -> a
+  // B -> b
   for (NSValue* robotPos in robots) {
     int i = -1;
     for (NSValue* shelterPos in shelters) {
@@ -120,7 +138,11 @@ typedef NS_ENUM(char, TerrainType) {
                 [robotPos pointValue] to:
                 [shelterPos pointValue]];
       if (path.count > 0) {
-        // NSLog(@"found path in %lu steps", path.count);
+        // NSLog(@"found path in %lu steps from %C to %C",
+        //       path.count,
+        //       [self valueAtx: [robotPos pointValue].x y:[robotPos pointValue].y],
+        //       [self valueAtx: path[path.count-1].point.x y:path[path.count-1].point.y]
+        //      );
         acc += path.count;
         break;
       }
@@ -134,7 +156,15 @@ typedef NS_ENUM(char, TerrainType) {
   return acc;
 }
 
-
+/**
+ * This will be tougth...
+ * My guess is that the number of solutions is gigantic, and the
+ * best bet is to precompute for all cells the number of steps
+ * to take.
+ */
+- (NSUInteger)      solvePart2 {
+  return 0;
+}
 
 @end
 

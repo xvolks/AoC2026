@@ -36,6 +36,19 @@
 
 @end
 
+
+@interface RegionGeometry : NSObject
+- (id)         init;
+- (void)   addStart: (CGPoint) start;
+- (void)     addEnd: (CGPoint) end;
+- (CGPoint) startAt: (int)idx;
+- (CGPoint)   endAt: (int)idx;
+- (NSUInteger)count;
+
+@property (nonatomic, retain) NSMutableArray<NSValue *> *starts;
+@property (nonatomic, retain) NSMutableArray<NSValue *> *ends;
+@end
+
 @interface HSAIPathFinding : NSObject <HSAIPathFindingDelegate>
 
 @property (nonatomic, retain) NSMutableArray *openList;
@@ -44,6 +57,7 @@
 
 @property (nonatomic) NSInteger heuristic;
 
+- (NSArray *)findPathFrom: (RegionGeometry *)geometry;
 - (NSArray *)findPathFrom: (CGPoint)start to: (CGPoint)goal;
 - (HSAIPathFindingNode *) cheapestNode;
 - (CGFloat) heuristic: (HSAIPathFindingNode *)start to: (HSAIPathFindingNode *) end;

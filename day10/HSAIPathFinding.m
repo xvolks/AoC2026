@@ -59,6 +59,21 @@
 @synthesize heuristic  = _heuristic;
 @synthesize delegate   = _delegate;
 
+- (NSArray *)findPathFrom: (RegionGeometry *)geometry {
+  if (_heuristic == 0) {
+    _heuristic = [HSAIPathFindingHeuristic diagonalHeuristic];
+  }
+
+  if (_delegate == nil) {
+    _delegate = self;
+  }
+
+  @throw [NSException exceptionWithName:@"Todo"
+                                 reason:@"Not implemented yet!"
+                               userInfo:nil];
+}
+
+
 - (NSArray *)findPathFrom:(CGPoint)start to:(CGPoint)goal
 {
   if (_heuristic == 0) {
@@ -252,6 +267,46 @@
 + (NSInteger) euclidianHeuristic
 {
   return HSAIEuclidianHeuristic;
+}
+
+@end
+
+@implementation RegionGeometry : NSObject
+
+- (id)         init {
+  self = [super init];
+  self.starts = [NSMutableArray new];
+  self.ends   = [NSMutableArray new];
+  return self;
+}
+
+- (void)   addStart: (CGPoint) start {
+  [self.starts addObject: [NSValue valueWithPoint: start]];
+}
+
+- (void)     addEnd: (CGPoint) end {
+  [self.ends addObject: [NSValue valueWithPoint: end]];
+}
+
+- (CGPoint) startAt: (int)idx {
+  NSValue *val = self.starts[idx];
+  return [val pointValue];
+}
+
+- (CGPoint)   endAt: (int)idx {
+  NSValue *val = self.ends[idx];
+  return [val pointValue];
+
+}
+
+- (NSUInteger)count {
+  NSUInteger count = self.starts.count;
+  if (count != self.ends.count) {
+    @throw [NSException exceptionWithName:@"Configuration error"
+                                   reason:@"You should have the same number of starts and ends."
+                                 userInfo:nil];
+  }
+  return count;
 }
 
 @end
