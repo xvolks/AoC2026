@@ -11,6 +11,7 @@ The difference between part #1 and #2 is minimal.
 
 The main difficulty in bash (and probably any language using Map/Dictionary to store the count), is that the intesting values have doubles and pushing a second value on the same key, overwrites the previous value.
 
+
 ## Day 02 - C
 The problems were solved in C.
 The differences between part #1 and #2 are :
@@ -46,6 +47,7 @@ user    0m34.233s
 sys     0m0.078s
 ```
 
+
 ## Day 04 - Goose
 The problems were solved in [Goose](https://github.com/aardappel/goose). This language is recent and very promising.
 
@@ -69,6 +71,26 @@ The problems were solved in C++, part2 is still pending until after the 12th.
 The issue is to solve the rotation + translation matrix.
 Done by hand, but need to write an algorithm in C++ to do it.
 
+
 ## Day 07 - Rust
 The problems were solved in C++, part2 is still pending until after the 12th.
 There are many overlapping points that are not solved by the naive approach.
+
+
+## Day 08 - Kotlin
+Nothing commited yet part1 is done (easy), part2 is on the way but tricky.
+
+
+## Day 09 - ????
+Not started yet, I was busy on Wednesday.
+I will probably look into it in January if I still have time.
+
+
+## Day 10 - Objective-C
+Part1 is relatively easy to do if you just use a library for A* algorithm.
+Part2 is tricky, I've read about multi-agent pathfinding (MAPF) problem, I
+still need to figure out how to do it.
+I plan to use Python next, but after that, I'll miss languages I master.
+Looking at the shear difficulty of those problems, no way I will try ASM.
+I should have done that in the 2 first days.
+
