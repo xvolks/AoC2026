@@ -94,3 +94,6 @@ I plan to use Python next, but after that, I'll miss languages I master.
 Looking at the shear difficulty of those problems, no way I will try ASM.
 I should have done that in the 2 first days.
 
+
+## Day 11 - Python
+Part1 was very easy, I'm scared for part2...
