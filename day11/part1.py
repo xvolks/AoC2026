@@ -20,6 +20,27 @@ class Instruction:
     gt: bool = None
     if_operand: int = None
 
+    def __repr__(self) -> str:
+        def comp(self) -> str:
+            if self.gt:
+                return ">"
+            else:
+                return "<"
+
+        s = "= "
+        match self.itype:
+            case InstructionType.AddToAcc:
+                s += f"acc + {self.operand}"
+            case InstructionType.AddToAccIf:
+                s += f"acc + {self.operand}"
+                s += f" if acc {comp(self)} {self.if_operand}"
+            case InstructionType.SubstractAcc:
+                s += f"{self.operand} - acc"
+            case InstructionType.SubstractAccIf:
+                s += f"{self.operand} - acc"
+                s += f" if acc {comp(self)} {self.if_operand}"
+        return s
+
     def execute(self, acc: int) -> int:
         match self.itype:
             case InstructionType.AddToAcc:
@@ -79,25 +100,35 @@ class Cpu:
     pc: int
     acc: int
     instructions: list[Instruction]
+    trace: bool = False
 
     def execute(self) -> int:
         for instruction in self.instructions:
+            if self.trace:
+                s = f"{self.pc:04d}: {str(instruction)}"
+                s = f"{s:36} acc={self.acc:>4}"
             self.acc = instruction.execute(self.acc)
+            if self.trace:
+                s += f" after acc={self.acc:>4}"
+                print(f"[TRACE] {s}")
             self.pc += 1
         return self.acc
 
     @staticmethod
-    def build() -> Self:
-        return Cpu(0, 2026, [])
+    def build(start_value: int) -> Self:
+        return Cpu(0, start_value, [])
 
 
-def load_puzzle(filename: str) -> Cpu:
-    cpu = Cpu.build()
+def load_puzzle(filename: str, start_value: Optional[int]=None) -> Cpu:
+    if start_value is None:
+        start_value = 2026
+
+    cpu = Cpu.build(start_value)
     file = Path(filename)
     with file.open("r") as f:
         lines = map(lambda l: l.strip(), f.readlines())
         for line in lines:
-            print(line)
+            # print(line)
             cpu.instructions.append(Instruction.build(line))
     return cpu
 
@@ -107,7 +138,13 @@ def main():
         print(f"Usage: {sys.argv[0]} <puzzle.txt>")
         exit(1)
 
-    cpu = load_puzzle(sys.argv[1])
+    if len(sys.argv) == 3:
+        start_value = int(sys.argv[2])
+    else:
+        start_value = None
+
+    cpu = load_puzzle(sys.argv[1], start_value)
+    cpu.trace = True
     print(f"Result: {cpu.execute()}")
 
 
