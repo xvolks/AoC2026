@@ -46,7 +46,7 @@ We can describe each room like this:
  5,
  5,
  5,
- 0,
+ 9,
  7,
  7,
 ]
