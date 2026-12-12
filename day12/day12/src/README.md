@@ -20,9 +20,9 @@ passing here ->..#..<-- passing here
                  |
    passing here -+
 ```
-Room `t` and `9` are basically the same connecting top <--> right and left <--> bottom.
-
-Room `2` connects top <--> left and right <--> bottom
+- Room `t` connects top <--> right and left <--> bottom.
+- Room `9` connects nothing it's basically a wall.
+- Room `2` connects top <--> left and right <--> bottom
 
 So each room can be considered as semi passing block (depending where you're comming
 from and going to) with cost of traversal:
