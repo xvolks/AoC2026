@@ -97,3 +97,11 @@ I should have done that in the 2 first days.
 
 ## Day 11 - Python
 Part1 was very easy, I'm scared for part2...
+Part2 is exploding combimations of candidates, my code works only for the sample, for now.
+
+
+## Day 12 - Rust
+I'm starting to miss languages I'm confortable with, and regarding the
+difficulty, I'm using Rust again for this one. But it will probably not
+be the success or failure trigger on this.
+I've started to write my thoughts in dedicated [README.md](day12/day12/src/README.md)
