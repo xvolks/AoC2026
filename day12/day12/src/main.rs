@@ -93,6 +93,10 @@ impl Room {
     fn compress(&self) -> CompressedRoom {
         self.solve_4_doors()
     }
+
+    fn expand(&self) -> Self {
+        todo!()
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
