@@ -115,7 +115,7 @@ class Instruction:
         else:
             return acc < self.if_operand
 
-    def reverse_execute(self, candidates: list[int]) -> list[int]:
+    def reverse_execute(self, candidates: set[int]) -> set[int]:
         # print(f"{self.itype}")
         # Start with operations that do not change the number of
         # candidates for next (previous) round
@@ -137,15 +137,17 @@ class Instruction:
                         return L
                     return acc
 
-                temp = []
+                temp = set()
                 for c in candidates:
                     val = ope(self, c)
                     # print(f"{c} -> {val}")
-                    temp.append(val)
+                    check = self.execute(val)[0]
+                    if check == val or check == c:
+                        temp.add(val)
                     if val != c:
                         # can this gives a mirror value
                         if not self.cond(c):
-                            temp.append(c)
+                            temp.add(c)
                 return temp
 
             case InstructionType.AddToAccIf:
@@ -156,14 +158,16 @@ class Instruction:
                         return L
                     return acc
 
-                temp = []
+                temp = set()
                 for c in candidates:
                     val = ope(self, c)
-                    temp.append(val)
+                    check = self.execute(val)[0]
+                    if check == val or check == c:
+                        temp.add(val)
                     if val != c:
                         # can this gives a mirror value
                         if not self.cond(c):
-                            temp.append(c)
+                            temp.add(c)
                 return temp
 
 
@@ -203,7 +207,7 @@ class Cpu:
     pc: int
     acc: int
     instructions: list[Instruction]
-    back_propagation: list[int] = None
+    back_propagation: set[int] = None
     trace: bool = False
 
     def execute(self) -> int:
@@ -236,7 +240,7 @@ class Cpu:
     def build(start_value: Optional[int]) -> Self:
         if start_value is None:
             start_value = 2026
-        return Cpu(0, start_value, [], [])
+        return Cpu(0, start_value, [], set())
 
 
 def load_puzzle(filename: str, start_value: Optional[int]=None) -> Cpu:
@@ -265,8 +269,7 @@ def main():
     bp = cpu.reverse_execute()
     r = len(bp)
     lst = sorted(bp)
-    for v in bp:
-        print(f"final round {len(v)} items")
+    print(f"final round {r} items")
 
     print(f"{lst}")
     print(f"Result: {r}")
