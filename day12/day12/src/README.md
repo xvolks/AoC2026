@@ -88,13 +88,42 @@ t9t29 9t222 tt22t tt22t t9t29
 9tt9t 29229 9tt29 9tt29 9tt9t                                                 
 
 1st line of expanded T once, expanded once (so 2 times)
-              9                              2
-  9     2     2     2     9      9     2     2     9     9    ...
-92229 92299 92299 92299 92229  92229 92299 92299 92229 92229 
-ttt9t 222t2 222t2 222t2 ttt9t  ttt9t 222t2 222t2 ttt9t ttt9t 
-t2ttt 222t2 222t2 222t2 t2ttt  t2ttt 222t2 222t2 t2ttt t2ttt 
-t9t29 9t222 9t222 9t222 t9t29  t9t29 9t222 9t222 t9t29 t9t29 
-9tt9t 29229 29229 29229 9tt9t  9tt9t 29229 29229 9tt9t 9tt9t 
+                9                              2
+    9     2     2     2     9      9     2     2     9     9    ...
+  ⑨2229 92299 92299 92299 92229  92229 92299 92299 92229 92229 
+  ⓣtt9t 222t2 222t2 222t2 ttt9t  ttt9t 222t2 222t2 ttt9t ttt9t 
+9 ⓣ2ttt 222t2 222t2 222t2 t2ttt  t2ttt 222t2 222t2 t2ttt t2ttt 
+  ⓣ9t29 9t222 9t222 9t222 t9t29  t9t29 9t222 9t222 t9t29 t9t29 
+  ⑨tt9t 29229 29229 29229 9tt9t  9tt9t 29229 29229 9tt9t 9tt9t
+...
+
+1st col of expanded T once, expanded once more (so 3 times)
+                9                              2
+    9     2     2     2     9      9     2     2     9     9    ...
+  92229 92299 92299 92299 92229                                   
+  ttt9t 222t2 222t2 222t2 ttt9t                                   
+⑨t2ttt 222t2 222t2 222t2 t2ttt    ------------------------------->                               
+  t9t29 9t222 9t222 9t222 t9t29                                   
+  9tt9t 29229 29229 29229 9tt9t                                   
+  
+  t9tt9                                                                        
+  9t2tt                                                                        
+ⓣt9t9t        ------------------------------->                                                                
+  tt22t                                                                        
+  9tt29
+  
+  t9tt9                                                                        
+  9t2tt                                                                        
+ⓣt9t9t        ------------------------------->                                                                   
+  tt22t                                                                        
+  9tt29
+
+  92229 92299 92299 92299 92229                                   
+  ttt9t 222t2 222t2 222t2 ttt9t                                   
+⑨t2ttt 222t2 222t2 222t2 t2ttt    ------------------------------->                               
+  t9t29 9t222 9t222 9t222 t9t29                                   
+  9tt9t 29229 29229 29229 9tt9t                                   
+
 ```
 
 We can see that's impossible to represent after very few iterations.

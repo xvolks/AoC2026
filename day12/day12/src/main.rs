@@ -1,6 +1,6 @@
 use std::{collections::HashMap, env, io, process::exit};
 
-use crate::pathfinding::CompressedRoom;
+use crate::pathfinding::{CompressedRoom, Point};
 
 mod pathfinding;
 
@@ -58,6 +58,13 @@ enum RoomState {
     Vacancy,
 }
 
+enum Direction {
+    Left,
+    Top,
+    Right,
+    Bottom,
+}
+
 impl Room {
     fn new(first_line: impl Into<String>) -> Self {
         let first_line = first_line.into();
@@ -94,8 +101,23 @@ impl Room {
         self.solve_4_doors()
     }
 
-    fn expand(&self) -> Self {
-        todo!()
+    fn expand(&self, from: Direction, round: u8, puzzle: &Puzzle) -> CompressedRoom {
+        let size = self.size as usize;
+        let mid = size / 2;
+        let next_name = match from {
+            Direction::Left => self.tiles[mid * size],
+            Direction::Top => self.tiles[mid],
+            Direction::Right => self.tiles[mid * size + size-1],
+            Direction::Bottom => self.tiles[(size-1) * size + mid],
+        };
+        let next_name = format!("\"{next_name}\"");
+        if round == 8 {
+            // The mundane mode is needed here, so we use the compressed map
+            puzzle.mundane[&next_name].clone()
+        } else {
+            let deep_room = &puzzle.recursive[&next_name];
+            deep_room.expand(from, round+1, puzzle)
+        }
     }
 }
 
