@@ -65,3 +65,51 @@ sudo sysctl iogpu.wired_limit_mb=14336
 ```
 
 ### Part2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Day 12
+### Hardware
+- Mac M4 Pro
+- 48GB RAM
+- 12 CPU + 16 GPU
+
+### Software
+- antirez/ds4 : f9d70f7
+- Model: DeepSeek-V4-Flash-IQ2XXS (python version)
+- Model: Qwen4-35B-A3B-Q4_K-Routed-BF16 (rust port) 
+- Harness: opencode v2.5.1
+
+
+### Prompt
+Usual simple prompt, for the Rust port, in addition to the puzzle text, I've added: `given a solution in python, create a Rust version.`
+Simple as that.
+
+### Timming
+The Rust port took 2h 0m at 24.2 tok/s
+
+### Notes
+I did this test to before the other days, just to test if the "hardest" challenge could be solved on my little Macbook Pro.
+The other motivation was to check if the memory difference and the inference program will have a huge impact on the usability of the models.
+
+The answer is yes!
+
+
+
+
+
