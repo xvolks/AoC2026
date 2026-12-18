@@ -2,7 +2,9 @@ import sys
 from collections import deque
 import heapq
 
-def parse_input(filepath):
+size = 0
+
+def parse_input(filepath) -> (int, list):
     with open(filepath) as f:
         lines = [l.rstrip('\n') for l in f.readlines()]
     rooms = {}
@@ -14,13 +16,15 @@ def parse_input(filepath):
             while i < len(lines) and lines[i] == '':
                 i += 1
             rec = []
-            for _ in range(19):
+            # get the width of the room
+            size = len(lines[i])
+            for _ in range(size):
                 rec.append(lines[i])
                 i += 1
             while i < len(lines) and lines[i] == '':
                 i += 1
             mund = []
-            for _ in range(19):
+            for _ in range(size):
                 mund.append(lines[i])
                 i += 1
             while i < len(lines) and lines[i] == '':
@@ -28,14 +32,14 @@ def parse_input(filepath):
             rooms[name] = (rec, mund)
         else:
             i += 1
-    return rooms
+    return size, rooms
 
 dirs = [(0,1),(0,-1),(1,0),(-1,0)]
 
 def bfs_19(grid, start_positions):
-    H = 19
+    H = size
     INF = 10**18
-    dist = [[INF]*19 for _ in range(19)]
+    dist = [[INF]*H for _ in range(H)]
     q = deque()
     for r,c in start_positions:
         dist[r][c] = 0
@@ -43,7 +47,7 @@ def bfs_19(grid, start_positions):
     while q:
         r,c = q.popleft()
         d = dist[r][c]
-        for dr,dc in dirs:
+        for dr, dc in dirs:
             nr, nc = r+dr, c+dc
             if 0 <= nr < H and 0 <= nc < H and grid[nr][nc] == '.' and dist[nr][nc] > d+1:
                 dist[nr][nc] = d+1
@@ -52,8 +56,8 @@ def bfs_19(grid, start_positions):
 
 def compute_depth0(rooms):
     data = {}
+    H = size
     for name, (rec, mund) in rooms.items():
-        H = 19
         left_pos = None
         right_pos = None
         top_pos = None
@@ -81,7 +85,7 @@ def compute_depth0(rooms):
     return data
 
 def compute_depth(d, rooms, prev_data):
-    H = 19
+    H = size
     data = {}
     for name, (rec, mund) in rooms.items():
         num_sub_nodes = H * H * 4
@@ -175,7 +179,8 @@ def compute_depth(d, rooms, prev_data):
     return data
 
 def main():
-    rooms = parse_input('/Users/mdenty/Documents/Dev/AoC2026/day12/puzzle.txt')
+    global size
+    size, rooms = parse_input(sys.argv[1])
     data_depth = [None]
     data_depth.append(compute_depth0(rooms))
     for d in range(1, 10):
