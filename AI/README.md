@@ -69,9 +69,74 @@ The model produced a working `awk` script wrapped into a `bash` script. This not
 But at least it works.
 
 ### Part2
+Given the issues with previous models, I did not already want to use a bigger computer to do the job.
+
+So I changed the engine and model:
 
 
+#### Software
+- ds4: https://github.com/antirez/ds4.git commit dd23541
+- Model: Qwen4-35B-A3B-Q4_K-Routed-BF16.gguf (62GB file)
+- Harness: opencode v2.5.1
+- Ctx size: 6400 (at 8192, the model fails to load).
 
+#### Prompt
+I've pasted the whole puzzle text +
+`Write a bash script to perform the calculus taking the input file as a parameter. Write a pure bash script only to solve part2.`
+
+Thinking is set to low.
+
+This is 3759 bytes prompt! + opencode directives...
+So it does not really work since it's too long and the harness starts with a compaction.
+
+Changing to Pi harness and prompt:
+`write like a caveman, by very concise. solve part2.`
+
+Still does not work.
+
+I've changed back to:
+
+#### Software
+- oMLX 0.8.7
+- Model: gemma-4-E4B-it-MLX-4bit
+- Harness: pi v1.10.0
+
+#### Prompt
+Asking repetively to use pure bash and use shebang with `/usr/bin/env bash` to use the right up-to-date bash.
+But the model happily just ignores the instructions and do some garbage that at least work after 10 tries.
+A prompt contained `I've asked for pure bash: you are forking other binaries!`
+The response was a combination of `awk`, `sort`, `head` and `uniq`...
+
+Then asked: `do not use sort, awk, ... : use pure bash!`
+It wrote a 72 lines bash script that does basically nothing (see `bad_gemma4_pi_part2.sh`).
+
+Trying same model with opencode:
+#### Software
+- oMLX 0.8.7
+- Model: gemma-4-E4B-it-MLX-4bit
+- Harness: opencode 2.5.1
+
+Same sympthoms, it forks all those commands, and did not even wrote the resulting script on disk, just in the chat.
+```bash
+#!/bin/bash
+awk '{counts[$1]++} END {for (id in counts) print counts[id], id}' filename | sort -n | head -n 3 | awk '{id_list[NR] = $2} END {product=1; for(i=1;i<=3;i++) product *= id_list[i]; print product}'
+```
+
+**Gemma4 · 1m 22s · 27.4 tok/s**
+
+I do not even want to test it.
+
+#### Prompt
+```
+Do not fork any process from the script (it's forbidden to use `sort`, `head`, `awk`...)!
+Write the script on disk with the name `part2.sh`
+```
+**Gemma4 · 1m 12s · 56.3 tok/s**
+
+The script is ugly and does not work, it does neither respect the prompt (see `bad_gemma4_opencode_part2.sh`).
+
+
+#### Timing
 
 
 
