@@ -3,7 +3,6 @@
 # calc.sh - Output the product of the three most frequent numbers in a file.
 #
 # Usage: ./calc.sh <input_file>
-set -x
 if [ $# -ne 1 ]; then
     echo "Usage: $0 <input_file>"
     exit 1

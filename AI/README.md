@@ -64,6 +64,10 @@ I had to cleanup all applications from memory, increase the memory with:
 sudo sysctl iogpu.wired_limit_mb=14336
 ```
 
+The model produced a working `awk` script wrapped into a `bash` script. This not what I've asked for...
+
+But at least it works.
+
 ### Part2
 
 
@@ -92,7 +96,7 @@ sudo sysctl iogpu.wired_limit_mb=14336
 ### Software
 - antirez/ds4 : f9d70f7
 - Model: DeepSeek-V4-Flash-IQ2XXS (python version)
-- Model: Qwen4-35B-A3B-Q4_K-Routed-BF16 (rust port) 
+- Model: Qwen4-35B-A3B-Q4_K-Routed-BF16 (rust port)
 - Harness: opencode v2.5.1
 
 
@@ -108,8 +112,3 @@ I did this test to before the other days, just to test if the "hardest" challeng
 The other motivation was to check if the memory difference and the inference program will have a huge impact on the usability of the models.
 
 The answer is yes!
-
-
-
-
-
