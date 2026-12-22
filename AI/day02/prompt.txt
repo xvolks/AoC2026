@@ -1,0 +1,1 @@
+Solve the puzzle described in part1.md (write code to solve it in pure C, create the Makefile, include the tests). Write the source code in part1.c file.

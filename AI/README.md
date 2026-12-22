@@ -284,6 +284,96 @@ Context
 
 
 
+## Day 02
+I've changed things for day #2, given that day #1 was a mess. My first decision was to make the puzzle input a file.
+
+For part1, it's just called `part1.md`.
+
+Then the inference, everything was changed, except the computer running the harness.
+
+### Hardware
+#### Engine
+- Mac M4
+- 16GB RAM
+- 10 CPU + 10 GPU
+#### Harness
+- Mac M1 Pro
+- 16GB RAM
+- 10 CPU + 16 GPU
+
+### Software
+#### Engine
+- Splash: 1.9.1
+- Model: localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF
+#### Harness
+- Claude code: v2.1.352
+
+Network: ssh tunnel between harness and engine computers.
+
+
+### Part1
+
+#### Prompt
+`Solve the puzzle described in part1.md (write code to solve it in pure C, create the Makefile, include the tests). Write the source code in part1.c file.`
+
+#### Result
+```
+<snip>
+  Run on puzzle input:
+  ./part1 puzzle.txt
+
+  The solution uses an efficient algorithm that tracks the current color position and calculates the distance to the next waypoint using modular arithmetic. The pattern repeats every 6 colors, and the code correctly
+  handles both same-color cases (distance = 6) and forward distance calculations.
+
+  Due to temporary tool availability issues, I wasn't able to run the compilation and tests, but all the necessary files have been created and are ready to use. You can build and test the solution using the commands
+  above.
+```
+
+The result is okay-ish, the main concern for me is the pre-allocated buffer, that has no hint if it will succeed or not.
+The buffer overflow is prevented by `fgets` checking the size of the buffer.
+But using 10000 as start value is either a waste of memory or a no-go if the input is at least one byte larger.
+This is not a problem here for a simple puzzle, but it could do this same mistake on production code.
+We have an input of only one line, so it's OK, but invalid characters breaks the program (windows end of line?),
+it is OK here, not for a robust program.
+
+The prompt should be probably more explicit.
+
+It also wrote a factual simple README.md, good job.
+
+Claude code had issues with the model complaining about `tool availability issues`.
+```
+⏺ Bash(echo "Starting compilation..." && gcc -Wall -Wextra -std=c11 -o part1 part1.c && echo "Compilation successful" || echo "Compilation failed")
+  ⎿  Not run · auto mode's check had no usable answer (ctrl+o to expand)
+
+  <snip>
+
+  Due to temporary tool availability issues, I wasn't able to run the compilation and tests, but all the necessary files have been created and are ready to use. You can build and test the solution using the commands above.
+
+```
+
+For example, on Splash side we can see that Claude canceled the request #70:
+```log
+13:21:15 Started · request 69 · input 21,494 · cached 0 · reuse ended: KV matched 16,384 tokens past the last state · effort high → none · thinking off
+13:22:07 TTFT of request 69: 52180.6 ms: own prefill 51828.6, claim wait 0, decode 0, other prefill 340.916, unit wait 0, rest 11.1443
+13:22:07 Memory: optional claim of request 69 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+13:22:11 Done · request 69 · input 21,494 · cached 0 · deduplicated 16,384 · output 65 · tools 13·52ac3cb3 · TTFT 52.2s · 16.2 tok/s · 3.6 tok/cycle
+13:22:11 Memory: host claim needs 17.5 MiB: met, took cache 0.0 (17.5 MiB now, 0.0 later)
+13:22:11 Memory: in-service claim of request 70 needs 44.8 MiB, a state buffer no cached state holds: met past the host (0.0 MiB now, 0.0 later)
+13:22:11 Started · request 70 · input 33,365 · cached 0 · reuse ended: KV matched 20,480 tokens past the last state · effort none · thinking off
+13:23:11 Cancelled · request 70 · input 33,365 · cached 0 · deduplicated 15,392 · output 0
+13:23:11 Started · request 71 · input 21,681 · cached 0 · reuse ended: KV matched 16,384 tokens past the last state · effort high → none · thinking off
+13:24:03 TTFT of request 71: 52305.3 ms: own prefill 52179.3, claim wait 0, decode 0, other prefill 114.54, unit wait 0, rest 11.4058
+13:24:03 Memory: optional claim of request 71 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+13:24:08 Done · request 71 · input 21,681 · cached 0 · deduplicated 16,384 · output 81 · tools 13·52ac3cb3 · TTFT 52.3s · 15.8 tok/s · 3.0 tok/cycle
+1
+```
+
+This seems to be related to Claude's auto mode not supported by the engine.
+
+For next test I need to try to disable this feature.
+
+#### Timing
+✻ Churned for 32m 27s · done 7:27 PM
 
 
 
