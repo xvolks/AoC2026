@@ -376,9 +376,37 @@ For next test I need to try to disable this feature.
 ✻ Churned for 32m 27s · done 7:27 PM
 
 
+### Part2
 
+#### Prompt
+Solve the puzzle described in part2.md (write code to solve it in pure C, create the Makefile, include the tests). Write the source code in part2.c file.
+Create strong secure code with the best practices in mind.
 
+#### Result
+```
+**Summary:**
 
+  Solved both parts of Day 2 puzzle in C. Created part1.c (basic distance calculation) and part2.c (optimized rearrangement using greedy algorithm).
+  Both parts pass all tests and solve the puzzle input (Part 1: 3337, Part 2: 5539).
+  Solution includes secure code, Makefile, test scripts, and documentation.
+  All work complete - no next action needed. (turn off recaps in /config)
+```
+
+It also wrote a `SOLUTION.md` file with the detail of its work.
+
+The result is OK and pass the verification, we get the stars, yeah!
+
+#### Notes
+The model is a bit full of itself.
+- `Input validation with bounds checking`: it's the same as part1, with a constant declared with `#define`.
+- `No dynamic memory allocation (reduces attack surface)`: yeah, not sure this is an argument
+
+Claude asked permission many times for access to the local computer, since I've disabled the auto-mode.
+
+Globally I'm satisfied of the work the components did on day02.
+
+#### Timing
+✻ Cooked for 13m 19s · done 2:07 PM
 
 
 
