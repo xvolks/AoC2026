@@ -1,0 +1,2 @@
+Solve the puzzle described in part2.md (write code to solve it in pure C, create the Makefile, include the tests). Write the source code in part2.c file.
+Create strong secure code with the best practices in mind.
