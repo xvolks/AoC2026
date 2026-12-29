@@ -666,6 +666,57 @@ Worked great.
 
 
 
+
+## Day 06 - C++
+I've changed nothing for day #6, except the language (from Java to C++)
+
+### Part 1
+
+#### Prompt
+`take your instructions from prompt-pt1.txt file`
+
+#### Result
+
+The model struggled to grasp the problem. It was in loop for a long moment but finally managed to snap out of it.
+
+The resulting program is working great.
+
+```
+     Day 6 Part 1 — Solution Complete
+
+     Answer: 1655
+
+     Files created:
+
+     - part1.cpp — C++17 solution using constraint propagation to assign grid coordinates from a corner
+       node, then returning the ID at (side/2, side/2)
+     - Makefile — Build (make), test (make test), run (make run), and clean (make clean) targets
+     - test_part1.sh — Tests both the example input (expects 6) and the full puzzle input (expects 1655)
+
+     Algorithm:
+
+     1. Parse the wire connection graph (undirected, degree 2=corner, 3=edge, 4=interior)
+     2. Find a corner (degree-2 node), place it at (0,0)
+     3. Place its two neighbors at (0,1) and (1,0) (trying both orientations)
+     4. Iteratively place remaining nodes via constraint propagation: a node is placed when exactly one
+        unoccupied position adjacent to its placed neighbors is consistent with all of them
+     5. Return the ID at the grid center (k/2, k/2)
+
+     Key fix: The placed counter was initialized to 2 instead of 3 (missing the corner itself), causing
+     the algorithm to think it hadn't placed all nodes even when it had.
+
+```
+
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 1h 17m · 19.2 tok/s
+
+
+
+
+
+
+
 ## Day 12
 ### Hardware
 - Mac M4 Pro
