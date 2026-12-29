@@ -712,7 +712,48 @@ The resulting program is working great.
   **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 1h 17m · 19.2 tok/s
 
 
+### Part 2
 
+#### Prompt
+`take your instructions from prompt-pt2.txt file`
+
+#### Result
+
+Worked great.
+
+
+```
+     Day 6 Part 2 — Solution Complete
+
+     Answer: 42,57
+
+     What was done:
+
+     1. part2.cpp — Extends Part 1's grid-coordinate assignment with a transformation search:
+
+        - Builds the same graph and assigns grid coordinates via constraint propagation (same algorithm as
+          Part 1)
+        - Tries all 8 symmetries of a square (identity, 4 rotations, 3 flips) to find which one, combined
+          with a uniform offset, maps lights 1, 2, and 3 to their known actual positions (47,30), (29,59),
+          (56,35)
+        - The correct transform turned out to be FlipH (horizontal mirror) with offset (20, 26)
+        - Applies that transform to light 2026 and outputs its coordinates
+
+     2. Makefile — Updated to build both part1 and part2, with test and run targets
+
+     3. test_part2.sh — Tests the puzzle input produces 42,57
+
+     4. Clean compile — No warnings with -Wall -Wextra -Wpedantic
+
+     Key insight: The grid from Part 1 is a 41×41 square (1681 lights). The correct orientation is a
+     horizontal flip — mirroring the columns — which maps the internal grid coordinates to the actual
+     coordinate system defined by the three known light positions.
+
+```
+
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 15m 58s · 17.1 tok/s
 
 
 
