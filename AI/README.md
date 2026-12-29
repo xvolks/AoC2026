@@ -284,7 +284,7 @@ Context
 
 
 
-## Day 02
+## Day 02 - C
 I've changed things for day #2, given that day #1 was a mess. My first decision was to make the puzzle input a file.
 
 For part1, it's just called `part1.md`.
@@ -409,6 +409,56 @@ Globally I'm satisfied of the work the components did on day02.
 ✻ Cooked for 13m 19s · done 2:07 PM
 
 
+
+
+## Day 03 - Swift
+I've changed very few things for day #3, given that day #2 was a mostly great.
+I wrote the prompt in `prompt-pt1.txt`: it's now directly part of the project.
+So the real prompt typed on the keyboard was:
+- `take your instructions from prompt-pt1.txt file`
+
+### Hardware
+#### Engine
+- Mac M4
+- 16GB RAM
+- 10 CPU + 10 GPU
+#### Harness
+- Mac Mini M2
+- 8GB RAM
+- 8 CPU + 16 GPU
+
+### Software
+#### Engine
+- Splash: 1.9.1
+- Model: localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF
+#### Harness
+- OpenCode: v2.5.1
+
+Network: ssh tunnel between harness and engine computers.
+
+
+### Part1
+
+#### Prompt
+`take your instructions from prompt-pt1.txt file`
+
+#### Result
+Works great, it splited the code between 2 files. 
+With relatively small computers we have a pretty good result.
+
+```
+<snip>
+Result:
+The solution successfully processes the puzzle and outputs: 349 squares
+Security & Best Practices:
+- ✅ Input validation (grid format, character validation)
+- ✅ Bounds checking on all array accesses
+- ✅ Proper error handling
+- ✅ No external dependencies (pure Swift)
+- ✅ Comprehensive test coverage
+- ✅ Clean, readable code with documentation
+All tests pass and the solution runs successfully!
+```
 
 
 ## Day 12
