@@ -572,6 +572,38 @@ Works great.
   **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 23m 24s · 16.9 tok/s
 
  
+### Part 2
+
+#### Prompt
+`take your instructions from prompt-pt2.txt file`
+
+#### Result
+
+Works great.
+
+```
+     Results:
+
+     - Part 1 answer: 8029
+     - Part 2 answer: 1605
+     - All 8 tests pass (4 for part1, 4 for part2)
+
+     The algorithm:
+
+     For part 2, the entire document is one giant barcode. I concatenate all lines (removing newlines) and find the smallest pattern length k where all known colors in the
+     same slot (i % k) match. This is the same algorithm as part 1, just applied to the entire concatenated barcode.
+
+     Verification:
+
+     make test    # All tests pass ✓
+     make run     # Shows both part1 and part2 answers
+
+     The solution follows best practices: clear documentation, input validation, efficient memory usage, and comprehensive test coverage.
+```
+
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 10m 22s · 16.5 tok/s
 
 
 ## Day 12
