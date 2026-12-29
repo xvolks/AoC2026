@@ -637,6 +637,33 @@ Worked great.
 
   **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 6m 11s · 19.0 tok/s
 
+### Part 2
+
+#### Prompt
+`take your instructions from prompt-pt2.txt file`
+
+#### Result
+
+Worked great.
+
+
+```
+     Results
+
+     - make test → 17/17 tests pass (Part 1's 11 + Part 2's 6)
+     - make run-part1 → 23672
+     - make run-part2 → 40676585
+     - Sanity check on example-p1.txt → 35332647, matching the puzzle statement.
+
+     Part 2 answer: 40676585
+
+     Security/best-practice notes: the finite visited set guarantees BFS terminates without any depth cap        (no arbitrary "max presses" guess), no unbounded recursion, and the digit-limit logic is a single           well-defined check (digitCount(next) <= 4) applied before a value is ever added to the graph.
+```
+
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 4m 42s · 16.8 tok/s
+
 
 
 ## Day 12
