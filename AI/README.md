@@ -460,6 +460,57 @@ Security & Best Practices:
 All tests pass and the solution runs successfully!
 ```
 
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 41.7s · 17.1 tok/s
+
+### Part2
+
+#### Prompt
+`take your instructions from prompt-pt2.txt file`
+
+#### Result
+Works great
+```
+<snip>
+     Solution Summary
+
+     Part 2 Answer: 1862 squares
+
+     Implementation
+
+     The solution uses an edge-based approach to find all squares (including rotated ones) where all four corners contain trees:
+
+     1. For each pair of trees, treat them as an edge of a potential square
+     2. Calculate perpendicular vectors by rotating the edge vector 90° in both directions:
+        - Counterclockwise: (-dy, dx)
+        - Clockwise: (dy, -dx)
+     3. Find the other two corners by adding the perpendicular vector to both endpoints
+     4. Check if those corners also have trees
+     5. Use Set<Set<Position>> to track unique squares and avoid duplicates
+
+     Key Files
+
+     - core.swift - Contains Grid, Position, SquareCounter (part1), and RotatedSquareCounter (part2)
+     - part2.swift - Main entry point for part 2
+     - part2-test.swift - 12 test cases covering grid-aligned and rotated squares
+     - Makefile - Build configuration for both parts
+
+     Test Results
+
+     - ✅ All 15 part1 tests pass
+     - ✅ All 12 part2 tests pass
+     - ✅ Puzzle input produces answer: 1862
+
+     The algorithm efficiently handles both grid-aligned and rotated squares by considering all possible edges and their perpendicular directions, with proper
+     deduplication using sets.
+```
+
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 6m 50s · 17.5 tok/s
+
+
 
 ## Day 12
 ### Hardware
@@ -478,7 +529,7 @@ All tests pass and the solution runs successfully!
 Usual simple prompt, for the Rust port, in addition to the puzzle text, I've added: `given a solution in python, create a Rust version.`
 Simple as that.
 
-### Timming
+### Timing
 The Rust port took 2h 0m at 24.2 tok/s
 
 ### Notes

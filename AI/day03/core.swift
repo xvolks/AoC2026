@@ -1,5 +1,16 @@
 import Foundation
 
+/// Represents a 2D position that can be used in Sets
+struct Position: Hashable {
+    let row: Int
+    let col: Int
+    
+    init(_ row: Int, _ col: Int) {
+        self.row = row
+        self.col = col
+    }
+}
+
 /// Represents a 2D grid of trees and ground
 struct Grid {
     let rows: [[Character]]
@@ -38,6 +49,28 @@ struct Grid {
     
     var rowCount: Int { rows.count }
     var colCount: Int { rows.isEmpty ? 0 : rows[0].count }
+    
+    /// Build a set of tree positions for O(1) lookup
+    func buildTreeSet() -> Set<Int> {
+        var treeSet = Set<Int>()
+        for r in 0..<rowCount {
+            for c in 0..<colCount {
+                if hasTree(row: r, col: c) {
+                    treeSet.insert(r * colCount + c)
+                }
+            }
+        }
+        return treeSet
+    }
+    
+    /// Check if a position has a tree using a pre-built set
+    func hasTree(row: Int, col: Int, treeSet: Set<Int>) -> Bool {
+        guard row >= 0 && row < rowCount,
+              col >= 0 && col < colCount else {
+            return false
+        }
+        return treeSet.contains(row * colCount + col)
+    }
 }
 
 /// Counts the number of grid-aligned squares with trees at all four corners
@@ -103,22 +136,10 @@ struct SquareCounter {
     /// Optimized version using a set for O(1) tree lookups
     func countSquaresOptimized() -> Int {
         // Build a set of tree positions for O(1) lookup
-        var treeSet = Set<Int>()
-        for r in 0..<grid.rowCount {
-            for c in 0..<grid.colCount {
-                if grid.hasTree(row: r, col: c) {
-                    // Encode position as r * width + c for uniqueness
-                    treeSet.insert(r * grid.colCount + c)
-                }
-            }
-        }
+        let treeSet = grid.buildTreeSet()
         
         func hasTree(row: Int, col: Int) -> Bool {
-            guard row >= 0 && row < grid.rowCount,
-                  col >= 0 && col < grid.colCount else {
-                return false
-            }
-            return treeSet.contains(row * grid.colCount + col)
+            return grid.hasTree(row: row, col: col, treeSet: treeSet)
         }
         
         var count = 0
@@ -159,5 +180,98 @@ struct SquareCounter {
         }
         
         return count
+    }
+}
+
+/// Counts squares including rotated ones
+struct RotatedSquareCounter {
+    let grid: Grid
+    
+    init(grid: Grid) {
+        self.grid = grid
+    }
+    
+    /// Count all valid squares including rotated ones
+    /// A square is valid if all four corners contain trees
+    func countSquares() -> Int {
+        // Build a set of tree positions for O(1) lookup
+        let treeSet = grid.buildTreeSet()
+        
+        func hasTree(row: Int, col: Int) -> Bool {
+            return grid.hasTree(row: row, col: col, treeSet: treeSet)
+        }
+        
+        // Track unique squares using their four corners
+        var uniqueSquares = Set<Set<Position>>()
+        
+        // Collect all tree positions
+        var treePositions = [(row: Int, col: Int)]()
+        for r in 0..<grid.rowCount {
+            for c in 0..<grid.colCount {
+                if hasTree(row: r, col: c) {
+                    treePositions.append((r, c))
+                }
+            }
+        }
+        
+        // For each pair of trees, consider them as an edge
+        // Calculate the other two corners by rotating the edge vector
+        for i in 0..<treePositions.count {
+            let p1 = treePositions[i]
+            
+            for j in (i+1)..<treePositions.count {
+                let p2 = treePositions[j]
+                
+                // Vector from p1 to p2
+                let dx = p2.col - p1.col
+                let dy = p2.row - p1.row
+                
+                // Rotate 90 degrees counterclockwise: (-dy, dx)
+                // perpCol = -dy, perpRow = dx
+                let perpCol = -dy
+                let perpRow = dx
+                
+                // p3 = p1 + perp
+                let p3Row = p1.row + perpRow
+                let p3Col = p1.col + perpCol
+                
+                // p4 = p2 + perp
+                let p4Row = p2.row + perpRow
+                let p4Col = p2.col + perpCol
+                
+                if hasTree(row: p3Row, col: p3Col) && hasTree(row: p4Row, col: p4Col) {
+                    let square = Set([
+                        Position(p1.row, p1.col),
+                        Position(p2.row, p2.col),
+                        Position(p3Row, p3Col),
+                        Position(p4Row, p4Col)
+                    ])
+                    uniqueSquares.insert(square)
+                }
+                
+                // Rotate 90 degrees clockwise: (dy, -dx)
+                // perpCol = dy, perpRow = -dx
+                let perpCol2 = dy
+                let perpRow2 = -dx
+                
+                let p3Row2 = p1.row + perpRow2
+                let p3Col2 = p1.col + perpCol2
+                
+                let p4Row2 = p2.row + perpRow2
+                let p4Col2 = p2.col + perpCol2
+                
+                if hasTree(row: p3Row2, col: p3Col2) && hasTree(row: p4Row2, col: p4Col2) {
+                    let square = Set([
+                        Position(p1.row, p1.col),
+                        Position(p2.row, p2.col),
+                        Position(p3Row2, p3Col2),
+                        Position(p4Row2, p4Col2)
+                    ])
+                    uniqueSquares.insert(square)
+                }
+            }
+        }
+        
+        return uniqueSquares.count
     }
 }
