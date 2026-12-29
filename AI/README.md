@@ -512,6 +512,68 @@ Works great
 
 
 
+
+## Day 04 - Goose
+I've changed nothing for day #4, except the language (from Swift to Goose)
+
+### Part 1
+
+#### Prompt
+`take your instructions from prompt-pt1.txt file`
+
+#### Result
+
+Opencode asked for web search, I've denied the request.
+The model does not know about Goose language, it verified if it was installed (it was).
+It loooked for Goose on the Internet: I was not keen to git it Internet access, let it go this time.
+
+```
+<snip>
+ → Explored: 1 fetch
+     % WebFetch https://github.com/aardappel/goose
+
+     I need to dive into the Goose language documentation and check if the compiler is installed, then explore the samples and puzzle.txt file to understand the syntax and
+     what I'm working with.I now understand Goose. Let me check the installation status, read the puzzle input, and study the tutorial and samples for syntax.
+
+     + 2 reads, 1 tool
+
+     The Goose compiler doesn't seem to be installed, so I'm checking the homebrew packages and looking for the goose binary. I should also examine the samples and tests
+     to understand the syntax better before proceeding.I have a good grasp of Goose syntax. Let me check if the compiler is installed and look at some samples and the test
+     framework to understand conventions.
+
+     + 1 command, 1 tool
+
+     The Goose compiler is at /Users/user/Documents/github/goose/build/goose, so I should verify it's working. I'm thinking through the puzzle's core constraint: a
+     barcode is a string of characters where known colors must match at positions congruent modulo k, while unknown positions can be any color. The minimum instruction
+     length is the smallest k that satisfies these requirements.
+<snip>
+```
+ 
+Works great.
+
+```
+     Verification
+
+     - All 6 puzzle examples produce the correct per-line counts (3, 2, 5, 4, 1, 1 → total 16, matching the stated example).
+     - make test passes all 4 test cases.
+     - make run on the full puzzle input yields 8029.
+
+     Best practices applied
+
+     - Clear documentation of the algorithm and why ? never constrains the answer
+     - Input validated via read_file with a graceful error exit (guard ... else { ... exit(1) })
+     - Whitespace/CR handling via trim so trailing newlines and CRLF don't create spurious empty barcodes
+     - Fixed the one compile issue (fixed-size array indexing) by using a grow-only array sized to k, keeping all accesses in-bounds
+     - The Makefile is portable: it uses goose from PATH when available and falls back to the local build, with an overridable GOOSE variable
+```
+
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 23m 24s · 16.9 tok/s
+
+ 
+
+
 ## Day 12
 ### Hardware
 - Mac M4 Pro

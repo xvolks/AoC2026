@@ -1,0 +1,72 @@
+// Day 4: Perilous Pier -- Part 1 (Goose)
+//
+// Each line of the input is a barcode: a sequence of positions that each hold
+// one of the six colours r/o/y/g/b/v, or a '?' where the colour is damaged and
+// unreadable. A barcode printer prints a single instruction sequence and then
+// repeats it until the barcode's length is reached, so the cost of reprinting
+// a barcode is the length of the shortest instruction sequence that reproduces
+// every known colour.
+//
+// A sequence of length k reproduces the barcode exactly when, for every known
+// colour at position i, the instruction at position (i % k) is that same
+// colour. The unreadable '?' positions can take any colour, so they never
+// constrain the answer. The fewest instructions is therefore the smallest k
+// for which all known colours that fall in the same slot (same i % k) agree.
+//
+// Build and run (from this directory):
+//   goose build part1.goose && ./part1 [puzzle.txt]
+// Run the tests with `make test`.
+
+import std;
+import os;
+
+// The fewest instructions that reproduce `barcode`, i.e. the smallest k such
+// that every known colour in the same slot (same position % k) is identical.
+// k is always at least 1 (a single instruction repeated) and at most the
+// barcode length (the whole barcode is its own instruction sequence).
+fn min_instructions(barcode: u8[:]) -> i64 {
+    let n = barcode.len;
+    if n == 0 { return 0; }
+    for k in 1..n + 1 {
+        // Walk the barcode tracking, per slot, the first known colour seen.
+        // A conflict means this k cannot be the period; try the next one.
+        var slots: u8[>..] = [];        // slot -> colour, 0 == "no colour yet"
+        for i in 0..n { slots.push(0); }
+        var ok = true;
+        for i in 0..n {
+            let c = barcode[i];
+            if c != '?' {
+                let slot = i % k;
+                if slots[slot] != 0 {
+                    if slots[slot] != c { ok = false; break; }
+                } else {
+                    slots[slot] = c;
+                }
+            }
+        }
+        if ok { return k; }
+    }
+    // Unreachable: k == n always works (each position is its own slot).
+    return n;
+}
+
+// The sum of the fewest instructions over every barcode in the list.
+fn total_instructions(text: u8[:]) -> i64 {
+    var total: i64 = 0;
+    each_split(text, '\n') {
+        let line = trim(it);           // drop CR/LF and stray whitespace
+        if line.len > 0 { total += min_instructions(line); }
+    };
+    return total;
+}
+
+fn main() {
+    var path: u8[>..] = [];
+    if arg_count() > 1 { arg(1, path); } else { path.append("puzzle.txt"); }
+    var text: u8[>..] = [];
+    guard read_file(path, text) else {
+        print("cannot read ", path);
+        exit(1);
+    }
+    print(total_instructions(text));
+}
