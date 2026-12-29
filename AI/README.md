@@ -606,6 +606,39 @@ Works great.
   **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 10m 22s · 16.5 tok/s
 
 
+
+## Day 05 - Java
+I've changed nothing for day #5, except the language (from Goose to Java)
+
+### Part 1
+
+#### Prompt
+`take your instructions from prompt-pt1.txt file`
+
+#### Result
+
+Worked great.
+
+```
+     Results
+
+     - make test → 11/11 tests pass
+     - make run (on puzzle.txt: [*8] [8] [oct] [/2] [*9] [1->9] [0->9] [bksp] [2]) → 23672
+     - Sanity check on example-p1.txt → 4268, matching the puzzle statement.
+
+     Part 1 answer: 23672
+
+     Best-practice notes baked in: package-private sealed types instead of leaking implementation details, records for immutable state, no checked-exception sprawl (only
+     main throws IOException), defensive strict parsing, and a small dependency surface (JUnit standalone jar only).
+
+```
+
+#### Timing
+
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 6m 11s · 19.0 tok/s
+
+
+
 ## Day 12
 ### Hardware
 - Mac M4 Pro
