@@ -756,6 +756,55 @@ Worked great.
   **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 15m 58s · 17.1 tok/s
 
 
+## Day 07 - Rust
+I've changed nothing for day #7, except the language (from C++ to Rust)
+
+### Part 1
+
+#### Prompt
+`take your instructions from prompt-pt1.txt file`
+
+#### Result
+
+The resulting program is working great.
+It took a relatively long time to get a solution.
+
+It did not create a cargo layout, but that's fine, it proposed to do it anyway.
+
+
+```
+     Verification:
+
+     - All 13 unit tests pass (rustc --edition 2021 --test part1.rs)
+     - All 4 integration tests pass
+     - Example input → 10185,13797 ✓
+     - Puzzle input → 16372,16681 ✓ (consistent across multiple runs)
+     - All 784 instructions parse cleanly; 204 locations resolve (decoys left unresolved as expected)
+
+     + 1 command
+
+     All green — 13 unit tests and 4 integration tests pass, and the puzzle answer is 16372,16681.
+
+     The task from prompt-pt1.txt is fully satisfied:
+
+     - ✅ Solution in Rust (part1.rs) — strict parser, cycle-safe fixed-point resolver, no unsafe, Result-
+       based error handling
+     - ✅ Makefile with build, test, run, clean targets
+     - ✅ Tests — 13 unit tests (parsing, validation, resolution) + 4 integration tests (example, puzzle,
+       error cases)
+     - ✅ Strong/secure code — rejects malformed input with clear error messages, never panics,
+       deterministic output
+
+     Nothing is blocked. If you'd like, I can:
+
+     1. Commit the files (currently untracked in git)
+     2. Implement part 2 (part2.md)
+     3. Add a Cargo.toml for a more idiomatic Rust project layout
+```
+
+#### Timing
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 37m 25s · 17.1 tok/s
+
 
 
 ## Day 12
