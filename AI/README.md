@@ -805,6 +805,162 @@ It did not create a cargo layout, but that's fine, it proposed to do it anyway.
 #### Timing
   **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 37m 25s · 17.1 tok/s
 
+### Part 2
+
+#### Prompt
+`take your instructions from prompt-pt2.txt file`
+
+#### Result
+
+The model is struggling to understand the problem.
+For example, my manual analysis shows that several points are at the same location but the model can't figure that out. Or can't it? After several minutes of struggling it wrote:
+
+```
+     I'm noticing that both X and BBPB have the same "between" rule referencing WPFVPJ and WQRH, but
+     neither of those names actually appears anywhere else in the puzzle. This seems like a dead end
+     unless there's something I'm missing about how these names connect to the rest of the data.
+
+     Let me reconsider the problem from scratch — maybe I'm parsing the input incorrectly, or perhaps
+     there's a different interpretation of the rules that would let me resolve X. I should check if the
+     puzzle expects me to find X through some other mechanism, or if there's a pattern in the unresolved
+     names that could lead to the answer.
+```
+
+Opencode asked me again about searching on the Internet: DENIED!
+
+It finally choked on token limit:
+
+```
+     + 1 edit
+
+     Build · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 49m 46s · 16.6 tok/s
+
+     Error: Response still truncated after two output token limit continuations
+```
+
+
+I need to expand this settings in opencode.json, was:
+
+```json
+          "limit": {
+            "context": 131072,
+            "output": 32768
+          }
+``` 
+
+changed to:
+
+```json
+          "limit": {
+            "context": 131072,
+            "output": 131072
+          }
+``` 
+
+#### Prompt 2
+
+`continue`
+
+#### Result 2
+
+This also failed:
+
+```
+     I'll write part2.rs using the shell heredoc (to avoid token truncation), then create the Makefile and
+     integration test script.
+
+     + 1 command
+
+     Build · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 4m 1s · 16.8 tok/s
+
+     I'll build the file in chunks to stay under the output limit.
+
+     − 1 edit
+
+     ← Write
+
+     Build · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 5m 4s · 15.9 tok/s
+
+     + 1 edit
+
+     Build · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 11m 14s · 16.0 tok/s
+
+     Error: Response still truncated after two output token limit continuations
+```
+
+#### Prompt 3
+
+`retry`
+
+#### Result 3
+
+Started by a *Compaction*
+and wrote a summry of all facts it knowns about.
+
+Then `I'll build part2.rs using the execute tool to write the file in chunks, avoiding the token truncation issue.` 
+
+I might have to activate the thinking effort for this model, but it probably won't fit into the 16 GB RAM of the M4.
+Let's give it a chance to do it.
+
+And it did it!
+
+```
+     Solution
+
+     X = (17808, 14704)
+
+     Approach
+
+     Part 2 required a fundamentally different algorithm than Part 1:
+
+     - Part 1 used forward fixed-point iteration: start from absolute positions (is at) and repeatedly
+       apply rules whose inputs are known
+     - Part 2 requires solving a system of linear equations because X is defined only by X is between
+       WPFVPJ and WQRH, and neither endpoint has an absolute position
+
+     The key insight: every instruction is a linear equation:
+
+     - Y is dx,dy from X → Y - X = (dx, dy)
+     - Z is between A and B → 2Z - A - B = 0
+     - X is at ax,ay → X = (ax, ay)
+
+     The solver uses exact rational Gaussian elimination (with i128 numerator/denominator pairs) to avoid
+     floating-point drift, then extracts integer solutions for variables that are uniquely determined.
+
+     Files Created
+
+     - part2.rs — Complete Rust implementation with 11 unit tests
+     - test_part2.sh — 4 integration tests
+     - Updated Makefile — now builds and tests both parts
+
+     Test Results
+
+     - Part 1: 13 unit tests + 4 integration tests ✅
+     - Part 2: 11 unit tests + 4 integration tests ✅
+     - Puzzle answers: SHOVEL = 16372,16681, X = 17808,14704 ✅
+
+     All code follows best practices: no unsafe, strict parsing with Result, no panics, comprehensive
+     error messages, and exact integer arithmetic.
+```
+
+#### Timing
+
+- Prompt 1: 
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 49m 46s · 16.6 tok/s
+- Prompt 2: 
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 11m 14s · 16.0 tok/s
+- Prompt 3:
+  **Build** · localweights/Qwen4-35B-A3B-MTP-IMAT-IQ4_XS-Q8nextn-GGUF · 25m 30s · 17.1 tok/s
+
+
+
+
+
+
+
+
+
+
 
 
 ## Day 12

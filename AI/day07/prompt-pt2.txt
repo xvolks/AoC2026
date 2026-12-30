@@ -1,0 +1,2 @@
+Solve the puzzle described in part2.md (write code to solve it in Rust, create a Makefile to build, test and run, include the tests). Write the source code in part2.rs file. This is related to part1 you already solved.
+Create strong secure code with the best practices in mind
